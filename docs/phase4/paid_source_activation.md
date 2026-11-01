@@ -1,5 +1,12 @@
 # Optional sources: activation and boundaries
 
+**2026-10-31 follow-up:** The user conditionally approved a one-month Tracking
+pilot up to $10 USD before taxes and will purchase personally only after the
+coverage/export/rights conditions are verified. Those conditions remain
+unresolved; see [the evidence, provider questions and conditional setup](tracking_pilot_due_diligence.md).
+The [free DunkAPI comparison](dunkapi_free_comparison.md) is prepared offline;
+no purchase, paid calls or overages are authorized by either document.
+
 **No paid purchase, paid trial, authenticated API call or live provider
 integration was performed during this implementation.** Tests use clearly
 synthetic mocked payloads. A configured credential never authorizes spending.

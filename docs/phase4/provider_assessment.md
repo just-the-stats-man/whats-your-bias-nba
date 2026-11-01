@@ -1,5 +1,11 @@
 # Phase 4 provider-value audit
 
+Follow-up **2026-10-31**: [Tracking pilot due diligence](tracking_pilot_due_diligence.md)
+records the user's conditional $10 authorization, rechecked evidence and the
+still-unresolved purchase conditions. [DunkAPI free comparison preparation](dunkapi_free_comparison.md)
+adds a pinned offline sample. The original audit below remains dated 2026-10-25;
+no new provider access or measured provider coverage gain is claimed.
+
 Reviewed **2026-10-25**. Planning ceiling: approximately **$50/month total**;
 no purchase, trial or credit-consuming request has been authorized or made.
 Prices below are advertised USD prices, before unverified taxes. Counts are

@@ -120,6 +120,12 @@ purchased or called with credentials. See the [Phase 4 results and runbook](docs
 [provider-value assessment](docs/phase4/provider_assessment.md), and
 [research extraction guide](docs/phase4/research_datasets.md).
 
+The [2026-10-31 Tracking pilot review](docs/phase4/tracking_pilot_due_diligence.md)
+records conditional approval up to $10 before taxes, unresolved coverage and
+usage-rights questions, and setup after provider confirmation. The
+[free DunkAPI comparison](docs/phase4/dunkapi_free_comparison.md) is prepared
+offline; neither preparation authorizes paid calls or changes warehouse data.
+
 Phase 3 recovers existing source evidence: **1,203,614 added shot attempts,
 five additional possession games, nine additional lineup games and three
 additional fully reconciled games**. The warehouse remains incomplete.
