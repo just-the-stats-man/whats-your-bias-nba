@@ -1,0 +1,13 @@
+{
+  "provider": "pbpstats_public_api",
+  "enabled": false,
+  "plan_id": "UNCONFIGURED_SMALL_PUBLIC_READ",
+  "access_basis": "documented_small_public_GET",
+  "expires_at": "2000-01-01T00:00:00Z",
+  "max_requests": 4,
+  "min_interval_seconds": 5,
+  "max_response_bytes": 2000000,
+  "persistent_cache": false,
+  "game_ids": [],
+  "requests": []
+}

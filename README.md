@@ -132,6 +132,12 @@ definitions and one small CSV schema. Retention, modeling/publication and
 automated/bulk rights remain unverified; no real Tracking data is integrated
 into staging or production. The guarded importer uses synthetic CI fixtures.
 
+The [public PBP Stats API assessment](docs/public_api/assessment.md) inventories
+38 documented GET routes separately from paid Tracking Access. An optional,
+scoped client supports small game/possession diagnostics with pacing, caching
+gates and offline mocks. Bulk, retained-data and publication rights remain
+unverified; the client never writes to the production warehouse.
+
 Phase 3 recovers existing source evidence: **1,203,614 added shot attempts,
 five additional possession games, nine additional lineup games and three
 additional fully reconciled games**. The warehouse remains incomplete.

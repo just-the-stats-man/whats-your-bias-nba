@@ -1,0 +1,172 @@
+{
+  "source": "https://api.pbpstats.com/openapi.json",
+  "openapi": "3.0.2",
+  "api_version": "0.1.0",
+  "reviewed_on": "2026-11-01",
+  "spec_sha256": "f087b6e11dbf317114333c3e51d501de3eb7e80bf9805e5f7b6bfffcd3b01f28",
+  "operations": {
+    "game_stats": {
+      "path": "/get-game-stats",
+      "parameters": {
+        "GameId": {
+          "required": true,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "Type": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "Player",
+            "Lineup",
+            "LineupOpponent"
+          ],
+          "format": null
+        }
+      }
+    },
+    "possessions": {
+      "path": "/get-possessions/nba",
+      "parameters": {
+        "Season": {
+          "required": true,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "SeasonType": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "Regular Season",
+            "Playoffs",
+            "PlayIn",
+            "All",
+            "Regular+Season",
+            "Play+In"
+          ],
+          "format": null
+        },
+        "TeamId": {
+          "required": true,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "ToDate": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": "date"
+        },
+        "FromDate": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": "date"
+        },
+        "Leverage": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "Opponent": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "Period": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "OT",
+            "4_OT"
+          ],
+          "format": null
+        },
+        "FromTime": {
+          "required": false,
+          "type": "integer",
+          "enum": null,
+          "format": null
+        },
+        "ToTime": {
+          "required": false,
+          "type": "integer",
+          "enum": null,
+          "format": null
+        },
+        "FromMargin": {
+          "required": false,
+          "type": "integer",
+          "enum": null,
+          "format": null
+        },
+        "ToMargin": {
+          "required": false,
+          "type": "integer",
+          "enum": null,
+          "format": null
+        },
+        "OffDef": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "Offense",
+            "Defense"
+          ],
+          "format": null
+        },
+        "StartType": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "EventPlayerId": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "EventType": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "ReboundPlayerId": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "ShooterPlayerId": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "TurnoverPlayerId": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        },
+        "StealPlayerId": {
+          "required": false,
+          "type": "string",
+          "enum": null,
+          "format": null
+        }
+      }
+    }
+  }
+}

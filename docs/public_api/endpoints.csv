@@ -1,0 +1,39 @@
+"path","method","family","response_schema","authentication_declared"
+"/get-all-players-for-league/{league}","GET","General","routers__all_players_for_league__AllPlayersResponse",FALSE
+"/get-all-season-stats/{league}","GET","Totals","AllSeasonStatsResponse",FALSE
+"/get-assist-combo-summary/{league}","GET","Summary Tables","AssistComboResponse",FALSE
+"/get-assist-networks/{league}","GET","Visualizations","AssistNetworkResponse",FALSE
+"/get-four-factor-on-off/{league}","GET","Visualizations","FourFactorsOnOffResponse",FALSE
+"/get-game-logs/{league}","GET","Game Logs","GameLogsResponse",FALSE
+"/get-game-stats","GET","Game Stats","GameStatsResponse",FALSE
+"/get-games/{league}","GET","General","GamesResponse",FALSE
+"/get-league-year-over-year-plots/{league}","GET","Visualizations","LeagueYearOverYearResponse",FALSE
+"/get-lineup-opponent-summary/{league}","GET","Summary Tables","LineupOpponentResponse",FALSE
+"/get-lineup-player-stats/{league}","GET","Totals","routers__lineup_player_totals__TotalsResponse",FALSE
+"/get-lineup-subunit-stats/{league}","GET","On/Off","LineupSubunitResponse",FALSE
+"/live/game/{game_id}/{result_type}","GET","Live","LiveGameResponse",FALSE
+"/live/games/{league}","GET","Live","LiveGamesResponse",FALSE
+"/get-number-of-starter-stats-by-team/{league}","GET","Visualizations","NumberOfStarterStatsResponse",FALSE
+"/get-on-off/{league}/{stat_type}","GET","On/Off","untyped_or_inline",FALSE
+"/get-pace-efficiency-by-season/{league}","GET","Summary Tables","PaceEfficiencyBySeasonResponse",FALSE
+"/get-pace-efficiency-summary/{league}","GET","Summary Tables","PaceEfficiencyResponse",FALSE
+"/get-playing-time-distribution/{league}","GET","Visualizations","PlayingTimeDistributionResponse",FALSE
+"/get-possession-length-frequency/{league}","GET","Visualizations","PossessionLengthResponse",FALSE
+"/get-possessions/{league}","GET","Possession Finder","PossessionsResponse",FALSE
+"/get-relative-off-def-efficiency/{league}","GET","Summary Tables","RelativeOffDeffEfficencyResponse",FALSE
+"/get-scatter-plots/{league}","GET","Visualizations","ScatterPlotResponse",FALSE
+"/get-score-margin-breakdown/{league}","GET","Visualizations","ScoreMarginResponse",FALSE
+"/get-score-time-summary/{league}","GET","Summary Tables","ScoreTimeSummaryResponse",FALSE
+"/get-shot-query-summary/{league}","GET","Summary Tables","ShotQueryResponse",FALSE
+"/get-shots/{league}","GET","Summary Tables","ShotsResponse",FALSE
+"/get-team-leverage-summary/{league}","GET","Summary Tables","TeamLeverageSummaryResponse",FALSE
+"/get-team-players-for-season","GET","General","routers__team_players_for_season__AllPlayersResponse",FALSE
+"/get-teams/{league}","GET","General","AllTeamsResponse",FALSE
+"/get-top-results/{league}","GET","Totals","TopResultsResponse",FALSE
+"/get-totals/{league}","GET","Totals","routers__totals__TotalsResponse",FALSE
+"/get-win-probability/{league}/{team_with_ball_margin}/{team_with_ball_pregame_win_prob}/{seconds_remaining_in_game}","GET","Win Probability","WinProbabilityResponse",FALSE
+"/get-leverage/{league}/{team_with_ball_margin}/{team_with_ball_pregame_win_prob}/{seconds_remaining_in_game}/{end_of_possession_seconds_remaining_in_game}","GET","Win Probability","LeverageResponse",FALSE
+"/get-endgame-breakeven-2-pct/{league}/{team_with_ball_margin}/{shot_result_seconds_remaining_in_game}/{three_pt_pct}","GET","Win Probability","EndGameBreakeven2Response",FALSE
+"/get-wowy-stats/{league}","GET","On/Off","WowyResponse",FALSE
+"/get-wowy-combo-playing-time-distribution/{league}","GET","Visualizations","WowyComboPlayingTimeResponse",FALSE
+"/get-wowy-combination-stats/{league}","GET","On/Off","WowyComboResponse",FALSE
