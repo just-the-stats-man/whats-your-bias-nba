@@ -1,0 +1,16 @@
+{
+  "provider": "pbpstats_tracking",
+  "configured": false,
+  "source_schema_verified": false,
+  "schema_id": "UNCONFIGURED_UNTIL_FIRST_REAL_EXPORT_INSPECTION",
+  "schema_evidence": "",
+  "observational_unit": "UNVERIFIED",
+  "columns": [],
+  "key_columns": [],
+  "fields": {},
+  "namespaces": {},
+  "missing_labels": [""],
+  "metrics": [],
+  "export_url": "https://tracking.pbpstats.com/",
+  "export_filters": {}
+}

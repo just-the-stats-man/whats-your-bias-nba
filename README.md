@@ -126,6 +126,12 @@ usage-rights questions, and setup after provider confirmation. The
 [free DunkAPI comparison](docs/phase4/dunkapi_free_comparison.md) is prepared
 offline; neither preparation authorizes paid calls or changes warehouse data.
 
+Phase 5 [authenticated Tracking inspection and staging](docs/phase5/runbook.md)
+confirms membership/export access and records distinct season selectors,
+definitions and one small CSV schema. Retention, modeling/publication and
+automated/bulk rights remain unverified; no real Tracking data is integrated
+into staging or production. The guarded importer uses synthetic CI fixtures.
+
 Phase 3 recovers existing source evidence: **1,203,614 added shot attempts,
 five additional possession games, nine additional lineup games and three
 additional fully reconciled games**. The warehouse remains incomplete.

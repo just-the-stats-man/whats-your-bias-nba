@@ -1,0 +1,9 @@
+"check","passed"
+"production_database_byte_identical",TRUE
+"registered_input_inventory_unchanged",TRUE
+"preserved_phase4_integrity_report",TRUE
+"all_phase3_checks_retained",TRUE
+"physical_method_unchanged",TRUE
+"terminal_shot_method_unchanged",TRUE
+"roster_shot_method_unchanged",TRUE
+"no_tracking_source_tables_in_production",TRUE

@@ -1,0 +1,20 @@
+{
+  "provider": "pbpstats_tracking",
+  "approved": false,
+  "receipt_id": "UNAPPROVED",
+  "access_method": "official_manual_export",
+  "evidence_path": "",
+  "evidence_sha256": "",
+  "membership_ends_at": "",
+  "retention_until": "",
+  "rights": {
+    "manual_export": "unknown",
+    "local_storage": "unknown",
+    "retain_after_cancellation": "unknown",
+    "modeling": "unknown",
+    "derived_publication": "unknown",
+    "automated_download": "unknown",
+    "bulk_export": "unknown",
+    "raw_redistribution": "unknown"
+  }
+}
