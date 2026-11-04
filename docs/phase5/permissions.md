@@ -1,48 +1,40 @@
-# Tracking permissions: unresolved as of 2026-11-01
+# Tracking permissions: scoped private evidence recorded 2026-11-04
 
-The user has paid and authenticated. Membership and visible export controls
-confirm **access capability**, not all downstream data rights. The user explicitly
-states that no written retention/publication/automation confirmation exists.
-Keep those permissions unknown. No provider message has been sent.
+The user reports provider permission for retaining ordinarily downloaded CSVs
+after cancellation and publishing attributed statistical analyses, graphs and
+models without redistributing raw data. The actual correspondence report and
+its narrow interpretation are recorded **privately**, with a hashed evidence
+file and source-specific receipt. The original Patreon message and timestamp
+have not been independently inspected. No provider message was sent by this
+implementation. This supersedes the unresolved retention/research status in the
+2026-11-01 inspection; it does not broaden the reported grant.
 
-| Use | Current permission status | Required evidence |
-|---|---|---|
-| Normal authenticated inspection | Authorized by the user; functioning in the existing browser | Existing membership and normal UI access |
-| One small CSV schema inspection | Completed through the ordinary one-row table export | Does not imply permanent retention, modeling or bulk rights |
-| Local persistent storage | Unverified | Provider confirmation of permitted local snapshots and scope |
-| Retention/continued use after cancellation | Unverified | Explicit retained-use rights or a bounded term and deletion conditions |
-| Statistical modeling | Unverified | Grant covering the intended local research and any restrictions |
-| Derived articles, charts, fitted results/model artifacts | Unverified | Publication/commercial-use, aggregation and attribution conditions |
-| Scripted/API retrieval or automated browser exports | Unverified | Supported mechanism, allowed automation, quotas and rate limits |
-| Bulk historical exports | Unverified | Seasons, categories, export units/limits and upstream restrictions |
-| Raw redistribution | Unverified; no redistribution undertaken | Separate explicit grant; never implied by derived-publication permission |
+| Use | Current workflow status |
+|---|---|
+| Bounded ordinary website CSV export | Authorized by the user under the active membership |
+| Local storage and retention after cancellation | Permitted within the user-reported provider grant |
+| Statistical analyses, graphs and models | Permitted within the reported scope; attribute PBP Stats Tracking |
+| Publication of those derived results | Same limited grant; no raw redistribution |
+| Automated downloads / scripted Tracking retrieval | **Unknown; not undertaken** |
+| Bulk historical exports | **Unknown; not undertaken** |
+| Raw redistribution | Excluded from this authorized workflow; not inferred from publication permission |
+| Commercial use, sublicensing, other uses | Not established by the reported response |
+| Separate public PBP Stats API retention/bulk/publication | Unchanged; the Tracking grant does not cover that service |
 
-## Concise provider inquiry, prepared for the user to send
+The private receipt identifies the evidence as a **user report of a provider
+reply**, not an authenticated copy of the original message. No arbitrary expiry
+is imposed on the reported post-cancellation retention grant. The raw-data
+restriction encodes the condition of this workflow, not a finding that every
+possible provider license prohibits redistribution.
 
-Use the [official creator profile](https://www.patreon.com/pbpstats). This is a
-draft, not an instruction to send a message without the user's authorization:
+Keep correspondence, permission receipts, raw CSVs, contracts containing private
+provenance, Parquet derivatives and staging databases under ignored private
+paths. Git and CI contain code, synthetic test values and derived pilot
+diagnostics only. Attribution: **PBP Stats Tracking**,
+[tracking.pbpstats.com](https://tracking.pbpstats.com/).
 
-> I have an active one-month Tracking Access subscription for an NBA research
-> warehouse. May I store official CSV exports locally, keep them after canceling,
-> fit statistical models, and publish derived research articles/figures/results?
-> Please specify attribution, commercial-use, aggregation, model-artifact and
-> deletion/expiry requirements, separately from raw redistribution restrictions.
->
-> Are automated browser downloads or an official API permitted? What rate,
-> volume and bulk historical-export limits apply? Do the same permissions cover
-> NBA-derived data, hand annotations and modeled difficulty, including upstream
-> restrictions? Manual exports are acceptable if automation is prohibited.
->
-> Could you provide the CSV dictionaries, native game/player/event ID fields and
-> completeness by season/type? We see shooting/general selectors from 2013–14,
-> matchups from 2017–18 and hand annotations from 2019–20, but do not assume
-> complete coverage. Please clarify the 2018–19 blocked/clock-off definition seam,
-> possession denominators, and partial shot-filter linkage. A single-player LAL
-> query around 2023-10-24 returned no shot rows: which date/filter settings or
-> coverage limitations explain this? We will not expand empty results into zeros.
-
-The user can supply the reply's **local path**; no credentials or session
-material are needed. Keep the actual reply privately with its SHA-256. The
-assistant will encode the confirmed scopes, definitions, expiry and limitations
-in the permission receipt and reviewed contract. No further purchase approval
-or subscription is needed to finish this technical work.
+No further provider clarification is required for the bounded ordinary-export
+pilot described by the user. Automation/bulk collection would require separate
+confirmation of the allowed method, scope, quotas and upstream restrictions.
+The current blocker to a new player-level sample is browser control, not an
+inference about sign-in or a new permission requirement. See [pilot results](pilot.md).

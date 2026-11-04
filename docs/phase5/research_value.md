@@ -1,8 +1,12 @@
 # Incremental research value and limitations
 
-Authenticated capability inspection, **2026-11-01**. All actual modeling and
-publication rights remain unverified. Nothing below is a new completed study
-or a claim that the required observations are already integrated.
+Updated **2026-11-04**: scoped retention and attributed derived-research rights
+are recorded privately; automated/bulk rights remain unknown. The
+[pilot checkpoint](pilot.md) stages one internally validated league Defense
+aggregate. No player/game/defender-distance cohort is integrated. The table
+below describes potential value from the **2026-11-01** capability inspection,
+not completed research. References to pending research rights in that historical
+assessment are superseded by the [current permission record](permissions.md).
 
 | Analysis | Measurement category / evidence | Remaining requirement |
 |---|---|---|

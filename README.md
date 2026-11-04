@@ -127,10 +127,12 @@ usage-rights questions, and setup after provider confirmation. The
 offline; neither preparation authorizes paid calls or changes warehouse data.
 
 Phase 5 [authenticated Tracking inspection and staging](docs/phase5/runbook.md)
-confirms membership/export access and records distinct season selectors,
-definitions and one small CSV schema. Retention, modeling/publication and
-automated/bulk rights remain unverified; no real Tracking data is integrated
-into staging or production. The guarded importer uses synthetic CI fixtures.
+confirms membership/export access and records distinct season selectors and
+definitions. Scoped retention and attributed derived-research permission is
+recorded privately. The [pilot checkpoint](docs/phase5/pilot.md) validates one
+league Defense aggregate in private staging; browser control blocks the new
+player-level sample. Automated/bulk rights remain unknown. Production is
+unchanged; CI uses synthetic values only.
 
 The [public PBP Stats API assessment](docs/public_api/assessment.md) inventories
 38 documented GET routes separately from paid Tracking Access. An optional,

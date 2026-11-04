@@ -1,5 +1,18 @@
 # Phase 5: authenticated inspection and guarded staging
 
+Current checkpoint **2026-11-04**: [the pilot report](pilot.md) records scoped
+private retention/research permission, one internally validated league Defense
+aggregate staged privately, and the exact browser-control blocker preventing a
+new player-level export. Automated/bulk permission remains unknown; production
+is unchanged. See [current permission status](permissions.md).
+
+The inspection and original verification below describe **2026-11-01** and are
+retained as history. Their earlier permission status and staging counts are
+superseded by the linked checkpoint. No additional permission clarification is
+required for the bounded ordinary-export pilot now authorized by the user.
+
+## Archived inspection and original staging verification (2026-11-01)
+
 Status **2026-11-01**: the user reports an active one-month $10 membership.
 The existing in-app browser now recognizes Tracking Access. All three official
 CSV export pages were accessible **without restarting authentication**. Earlier
