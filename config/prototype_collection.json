@@ -1,0 +1,18 @@
+{
+  "season": "2024-25",
+  "competition": "regular_season",
+  "players": {
+    "espn:3945274": "Luka Dončić",
+    "espn:1966": "LeBron James",
+    "espn:4066457": "Austin Reaves",
+    "espn:4397077": "Jaxson Hayes",
+    "espn:3112335": "Nikola Jokić"
+  },
+  "teams": {
+    "espn:3945274": "espn:13",
+    "espn:1966": "espn:13",
+    "espn:4066457": "espn:13",
+    "espn:4397077": "espn:13",
+    "espn:3112335": "espn:7"
+  }
+}

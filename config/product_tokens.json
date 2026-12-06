@@ -1,0 +1,11 @@
+{
+  "brand": "What's Your Bias?",
+  "font": "Bahnschrift, Segoe UI, Arial, sans-serif",
+  "space": 8,
+  "radius": 16,
+  "dark": {"bg":"#11101B","panel":"#1B192B","ink":"#F7F2FF","muted":"#C1B6D2","line":"#413953","accent":"#D7BDFF"},
+  "light": {"bg":"#F4EFF9","panel":"#FFFFFF","ink":"#211A32","muted":"#595067","line":"#D8CDE2","accent":"#553295"},
+  "editions": {"team_season":"#FFC571","season":"#D7BDFF","career":"#9EEBD8"},
+  "chart": ["#C6A1FF", "#FFC571"],
+  "attributes": {"HP":"+","ATK":"△","DEF":"◇","ENERGY":"↯","AST":"↗","REB":"▦","CTRL":"◉","SPD":"»"}
+}

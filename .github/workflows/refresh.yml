@@ -6,6 +6,12 @@ on:
         description: Season YYYY-YY
         default: '2026-27'
         required: true
+      archive_revision:
+        description: SportsDataverse commit for replay
+        required: false
+      reference_version:
+        description: Previously reviewed Kaggle dataset version for replay
+        required: false
   schedule:
     - cron: '41 13 * * 1'
 permissions:
@@ -39,6 +45,8 @@ jobs:
       - name: Refresh licensed archives, reconstruct and reconcile
         env:
           WYB_SEASON: ${{ inputs.season || '2026-27' }}
+          WYB_ARCHIVE_REVISION: ${{ inputs.archive_revision || 'main' }}
+          WYB_REFERENCE_VERSION: ${{ inputs.reference_version || '' }}
         run: Rscript scripts/refresh.R
       - uses: actions/upload-artifact@v4
         if: always()

@@ -176,6 +176,7 @@ reconstructed and independently reconciled counts; these are different
 denominators. Large datasets remain local. A clone starts with a three-game
 fixture, a 2016 regression game, and ten team/135 player NBA-derived reference rows.
 
-The next product sprint uses the dated publication data for a Lakers profile,
-collectible card template and interactive comparison. The roadmap links the
-execution recovery, freshness and publication gates.
+The [Sprint 2 prototype](docs/product/sprint2.md) uses the dated publication
+data for collectible cards, historical profiles and interactive comparison.
+Launch it locally with `Rscript scripts/run_product.R` after setup and
+preparing the validated historical snapshot.

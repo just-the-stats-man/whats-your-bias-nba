@@ -6,4 +6,4 @@ Description: Local NBA warehouse with provenance, validation and resumable inges
 License: MIT
 Encoding: UTF-8
 Imports: DBI, duckdb, arrow, bit64, dplyr, dbplyr, httr2, jsonlite, digest, targets, renv
-Suggests: testthat, withr, knitr, rmarkdown
+Suggests: testthat, withr, knitr, rmarkdown, shiny, htmltools, gifski

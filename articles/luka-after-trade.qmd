@@ -1,0 +1,63 @@
+---
+title: "How did Luka Dončić’s performance change after joining the Lakers?"
+subtitle: "A descriptive comparison of his 2024–25 regular-season appearances"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+source('scripts/load.R')
+data <- load_product_snapshot()
+profiles <- prototype_luka_story(data)
+names(profiles) <- c('Dallas','Lakers','Combined')
+stats <- lapply(profiles, `[[`, 'stats')
+delta <- function(key) stats$Lakers[[key]] - stats$Dallas[[key]]
+signed <- function(value, digits=2) sprintf(paste0('%+.',digits,'f'),value)
+```
+
+Dončić scored nearly the same number of points per game in both stops. His approximate true shooting increased by **`r signed(100 * delta('ts_pct_approx'))` percentage points**, while his effective field-goal percentage fell by **`r abs(round(100 * delta('efg_pct'),2))` points**. The two efficiency measures account for different parts of his scoring.
+
+## Cohort and methods
+
+The comparison uses `r stats$Dallas$games_played` observed Dallas appearances and `r stats$Lakers$games_played` observed Lakers appearances from the same historical publication snapshot. Team scope comes from player-game boxes. The cohort includes the 2024–25 regular season and excludes the playoffs, play-in, and NBA Cup final. Both teams have 82 player-box games in the observed schedule inventory. Game-level participation rules distinguish played games, recorded DNP and unresolved rows.
+
+```{r}
+table <- prototype_stat_table(profiles,c('points_per_game','points_per_36','efg_pct','ts_pct_approx',
+   'assists_per_game','turnovers_per_game','minutes_per_game','fg_pct','fg3_pct','ft_pct'))
+extras <- data.frame(Metric=c('Field-goal attempts','Free-throw attempts','Assists','Turnovers'))
+for (name in names(stats)) extras[[name]] <- as.character(unlist(stats[[name]][c('fga','fta','assists','turnovers')]))
+knitr::kable(rbind(table,extras))
+```
+
+Rates use summed numerators and denominators. Effective field-goal percentage weights a made three by 1.5. Approximate true shooting is points divided by twice the sum of field-goal attempts and 0.44 times free-throw attempts. The 0.44 coefficient is an approximation.
+
+## Scoring and playmaking
+
+The Lakers stint included **`r round(stats$Lakers$fta/stats$Lakers$games_played,1)` free-throw attempts per game**, compared with **`r round(stats$Dallas$fta/stats$Dallas$games_played,1)`** in Dallas. That additional free-throw volume coincided with lower efficiency from the field by eFG% and slightly higher overall efficiency by approximate TS%. Points per 36 minutes changed by `r signed(delta('points_per_36'))`.
+
+Assists changed by `r signed(delta('assists_per_game'))` per game, while turnovers changed by `r signed(delta('turnovers_per_game'))`. These box totals describe recorded outcomes. They capture assists credited by the scorer and recorded turnovers. Playmaking opportunities and on-ball workload would require additional evidence.
+
+## Game progression
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.75
+#| fig-alt: "Points by observed game for Luka Dončić, separating 22 Dallas and 28 Lakers regular-season appearances."
+dir.create('data/processed/product/story', recursive=TRUE, showWarnings=FALSE)
+graphic <- 'data/processed/product/story/luka-article.png'
+draw_luka_story(profiles,graphic)
+knitr::include_graphics(normalizePath(graphic,winslash='/'),rel_path=FALSE)
+```
+
+The chart uses observed appearance order. Each point represents a game. Time between appearances varies.
+
+## Interpretation
+
+The two stints differ in length, schedule, opponents, teammates and available game context. Players can also change roles and minutes over the season. The comparison is descriptive and does not identify the effect of the trade. A few games can move these averages. The underlying sources establish observed game scope and box statistics, with separate coverage rules for reconstructed possessions and shots.
+
+Publication schema `r data$manifest$schema_version`, snapshot `r data$manifest$source_snapshot_utc`. Source attribution: `r paste(unique(profiles$Combined$source$attribution), collapse='; ')`. Method and hash details are recorded in the publication manifest and repository documentation.
