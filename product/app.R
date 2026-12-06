@@ -44,7 +44,8 @@ ui <- fluidPage(
               panel('Game log',t$details(t$summary('Show observed games'),uiOutput('game_table'))),
               plot_panel('Career trend','history','Observed points per game by season in the selected competition.'),
               panel('Observed team history',uiOutput('stints')),
-              plot_panel('League context','profile_reference','Workload-qualified league distribution with selected edition marked.'),
+              panel('League context',t$div(role='img','aria-label'='League true-shooting distribution with selected edition marked.',
+                plotOutput('profile_reference',height=265)),uiOutput('profile_reference_text')),
               panel('Data notes',uiOutput('methods'))))),
         tabPanel('Compare',value='compare',
           t$div(class='controls comparison-controls',
@@ -52,8 +53,10 @@ ui <- fluidPage(
             select('other_team','Comparison scope',c('All teams'='all')),
             select('metric','Chart metric',setNames(names(prototype_metrics),prototype_metrics))),
           t$div(class='comparison-grid', panel('Side by side',uiOutput('comparison')),
-            plot_panel('League distribution','compare_reference','Comparison markers and workload-qualified league distribution.')),
+            panel('League distribution',t$div(role='img','aria-label'='Comparison markers and workload-qualified league distribution.',
+              plotOutput('compare_reference',height=265)),uiOutput('compare_reference_text'))),
           plot_panel('Game-by-game comparison','comparison_games','Game observations for both selected players using actual game dates.',330),
+          t$details(class='panel-box',t$summary('Show comparison game values'),uiOutput('compare_games_table')),
           t$p(class='muted','Each dot is an observed game. The tables show edition-level rates and counts.'))))))
 
 server <- function(input, output, session) {
@@ -128,6 +131,17 @@ server <- function(input, output, session) {
     prototype_chart(game_series(p,key),key,data$tokens,input$theme,
                     axis_label=if (grepl('_per_game$',key)) sub(' / game',' in game',prototype_metrics[[key]]) else NULL)
   },res=105)
+  output$compare_games_table <- renderUI({
+    key <- input$metric
+    rows <- do.call(rbind,lapply(compare(),function(p) {
+      g <- p$games
+      values <- prototype_game_metric(g,key)
+      if (key %in% prototype_percent) values <- values / 100
+      data.frame(Player=rep(named(p),nrow(g)), Date=format(g$game_date), Team=prototype_team(data,g$team_id,g$season),
+                 Value=vapply(values,prototype_value,character(1),key=key))
+    }))
+    prototype_html_table(rows,paste(prototype_metrics[[key]],'by observed appearance'))
+  })
   distribution <- function(profiles,key) {
     values <- prototype_reference(data,input$season,input$competition,key)
     validate(need(length(values) && all(vapply(profiles,function(p) p$edition != 'career',logical(1))),
@@ -147,5 +161,14 @@ server <- function(input, output, session) {
   }
   output$profile_reference <- renderPlot(distribution(list(active()),'ts_pct_approx'),res=105)
   output$compare_reference <- renderPlot(distribution(compare(),input$metric),res=105)
+  reference_text <- function(profiles,key) {
+    values <- prototype_reference(data,input$season,input$competition,key)
+    if (!length(values) || any(vapply(profiles,function(p) p$edition == 'career',logical(1)))) return(NULL)
+    middle <- stats::quantile(values,c(.25,.5,.75),names=FALSE)
+    t$p(class='muted',sprintf('%s eligible player-seasons. Middle half %s to %s, with a median of %s.',
+      length(values),prototype_value(middle[1],key),prototype_value(middle[3],key),prototype_value(middle[2],key)))
+  }
+  output$profile_reference_text <- renderUI(reference_text(list(active()),'ts_pct_approx'))
+  output$compare_reference_text <- renderUI(reference_text(compare(),input$metric))
 }
 shinyApp(ui,server)

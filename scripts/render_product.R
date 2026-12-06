@@ -48,8 +48,9 @@ gallery <- page(htmltools::tagList(intro('Edition previews'),
   t$p(t$a(href='profile.html','Open Lakers profile')),
   t$div(style='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;padding-bottom:32px',
     lapply(seq_along(cards),function(i) t$section(
-      prototype_card_view(prototype_card(cards[[i]]),'profile.html#methodology'),
-      t$p(t$a(href=manifest[[i]]$image,download=NA,'Download PNG')))))))
+      prototype_card_view(prototype_card(cards[[i]]),paste0('#source-',i)),
+      t$p(t$a(href=manifest[[i]]$image,download=NA,'Download PNG')),
+      prototype_methods(cards[[i]],paste0('source-',i)))))))
 htmltools::save_html(gallery,file.path(out,'collection.html'))
 draw_luka_story(story,file.path(out,'luka-trade.png'))
 frames <- tempfile('wyb-frames-')

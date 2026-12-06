@@ -68,7 +68,7 @@ draw_prototype_card <- function(card, file) {
   }
   segments(54,175,702,175,col='#574464')
   txt(58,147,paste('Snapshot', substr(card$snapshot_utc,1,10)),.81,foil,TRUE)
-  txt(58,111,'Sources and methods in the edition profile',.79,muted)
+  txt(58,111,'Source attribution and methods accompany the edition profile',.76,muted)
   txt(58,76,'Original court artwork  /  Prototype edition',.79,muted)
   txt(701,46,card$player_id,.69,muted,FALSE,1)
   invisible(file)

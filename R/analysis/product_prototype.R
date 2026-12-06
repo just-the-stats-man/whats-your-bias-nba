@@ -135,7 +135,7 @@ prototype_reference <- function(data, season, competition, key) {
   eligibility <- c(fg_pct = 'fg_eligible', fg3_pct = 'fg3_eligible', ft_pct = 'ft_eligible',
                    efg_pct = 'efg_eligible', ts_pct_approx = 'ts_eligible')
   flag <- if (key %in% names(eligibility)) eligibility[[key]] else 'workload_eligible'
-  x <- r[[key]][r$season == season & r[[flag]] %in% TRUE]
+  x <- r[[key]][r$season == season & r$competition == competition & r[[flag]] %in% TRUE]
   x[is.finite(x)]
 }
 

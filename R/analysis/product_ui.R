@@ -49,9 +49,9 @@ prototype_html_table <- function(data, caption) {
         }))))))
 }
 
-prototype_methods <- function(profile) {
+prototype_methods <- function(profile, id = 'methodology') {
   t <- htmltools::tags
-  t$details(id='methodology', open=NA,
+  t$details(id=id,
     t$summary('Coverage and methodology'),
     t$p('Games count recorded participation. Per-game rates use played games. Shooting rates use summed makes and attempts. Approximate TS% uses points / [2 × (FGA + 0.44 × FTA)]. Missing denominators display as a dash.'),
     t$p(sprintf('Selected edition: %s recorded DNP and %s unresolved participation rows. Career trends cover available observations through 2024–25.',
@@ -59,7 +59,7 @@ prototype_methods <- function(profile) {
     if ('inventory_games' %in% names(profile$stats))
       t$p(sprintf('Schedule coverage in the edition scope: %s of %s inventory games contain player boxes. This is a team or league denominator.',
         profile$stats$games_with_player_box,profile$stats$inventory_games)),
-    t$p(paste('Snapshot:',profile$manifest$source_snapshot_utc)),
+    t$p(paste('Snapshot',profile$manifest$source_snapshot_utc)),
     t$p(paste(unique(profile$source$attribution),collapse=' / ')),
     t$details(t$summary('Dataset IDs'),t$ul(lapply(profile$source$dataset_id,t$li))))
 }
