@@ -1,11 +1,10 @@
 # Research limitations and interpretation
 
-The [2026-10-25 execution verification](execution_verification.md) records the
-current historical scope and unresolved games. Passing integrity does not
-certify complete NBA history. Canonical shot capture is sparse in some formats
-(2023–24: 1,430 rows versus 233,601 canonical box FGAs). Use coverage denominators
-and the separate NBA observation layer; missing shot rows are not zero attempts.
-No defender assignment is inferred.
+Use the [current product coverage and quality summary](product/coverage.md)
+for release decisions and the [Phase 4 shot report](phase4/current/shot_completeness.csv)
+for certification by season. The [2026-10-25 execution verification](execution_verification.md)
+documents the earlier checkpoint. Interpret shot capture against the box
+attempt denominator, with missing shots and defender assignments kept explicit.
 
 The bundled offline fixtures contain three 2024–25 games. The expanded local
 warehouse is separate and its scope is recorded in the execution reports.
