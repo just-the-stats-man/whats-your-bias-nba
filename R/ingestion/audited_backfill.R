@@ -19,6 +19,9 @@ audit_ingest_season <- function(con,season,revision=archive_revision) {
   bundle <- lapply(bundle,function(z){z$sha256<-file_sha256(z$path);z})
   s<-bundle$schedules$data;s<-s[eligible_schedule(s),,drop=FALSE]
   inventory<-data.frame(game_id=as.character(s$game_id),season=season,game_date=as.Date(s$game_date),home_team_id=provider_id(s$home_id),away_team_id=provider_id(s$away_id),has_player_box=as.character(s$game_id)%in%as.character(bundle$player_box$data$game_id),has_team_box=as.character(s$game_id)%in%as.character(bundle$team_box$data$game_id),has_pbp=as.character(s$game_id)%in%as.character(bundle$pbp$data$game_id),validation_status='pending',dataset_id=paste0('sdv:schedules:',season,':',bundle$schedules$sha256))
+  inventory$competition <- c('2' = 'regular_season', '3' = 'playoffs', '5' = 'play_in')[as.character(s$season_type)]
+  if ('notes_headline' %in% names(s))
+    inventory$competition[grepl('NBA (Cup|In-Season Tournament) Championship', s$notes_headline)] <- 'nba_cup_final'
   upsert_rows(con,'schedule_inventory',inventory,'game_id')
   x <- normalize_bundle(bundle,season)
   notes<-attr(x,'normalization_notes')

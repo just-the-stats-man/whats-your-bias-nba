@@ -1,9 +1,13 @@
 # What's Your Bias? — NBA research warehouse
 
 Reproducible data infrastructure for checking basketball claims with evidence.
-The first milestone is a local warehouse, not a player ranking or predictive
-model. Original R code is MIT licensed; sample NBA data has separate CC BY 4.0
-and CC0 attribution in `data/sample/ATTRIBUTION.md`.
+The product uses a league-wide warehouse with a Lakers-first editorial focus.
+Reproducible profiles, interactive stories and original collectible cards are
+the first product direction. See the [product charter](docs/product/charter.md),
+[roadmap](docs/product/roadmap.md), [publication contract](docs/product/publication.md),
+[coverage summary](docs/product/coverage.md) and [card concept](docs/product/player_cards.md).
+Original R code is MIT licensed. Sample NBA data has separate CC BY 4.0 and CC0
+attribution in `data/sample/ATTRIBUTION.md`.
 
 Historical expansion now has an additive NBA observation pipeline with explicit
 metric missingness, season checkpoints and provider-specific shot coordinates.
@@ -172,7 +176,6 @@ reconstructed and independently reconciled counts; these are different
 denominators. Large datasets remain local. A clone starts with a three-game
 fixture, a 2016 regression game, and ten team/135 player NBA-derived reference rows.
 
-Next milestone: resolve the documented source exceptions and independently
-audit a stratified sample of possession boundaries and substitution sequences. Player
-impact metrics, Bayesian matchup models, championship models, cap optimization
-and a production website are intentionally deferred.
+The next product sprint uses the dated publication data for a Lakers profile,
+collectible card template and interactive comparison. The roadmap links the
+execution recovery, freshness and publication gates.
