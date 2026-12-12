@@ -1,5 +1,10 @@
 # What's Your Bias? — NBA research warehouse
 
+**NBA Deckbuilding now drives the research roadmap.** The [2024–25 move study](docs/moves/README.md)
+uses the expanded warehouse read-only. Explore [seven player arsenals](docs/moves/arsenals.md),
+the [Dončić stepback story](docs/moves/stepbacks.md) and the [Quarto analysis](articles/player-moves.qmd).
+The sample pipeline below is separate and can write to the warehouse.
+
 Reproducible data infrastructure for checking basketball claims with evidence.
 The product uses a league-wide warehouse with a Lakers-first editorial focus.
 Reproducible profiles, interactive stories and original collectible cards are

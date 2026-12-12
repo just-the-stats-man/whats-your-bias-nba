@@ -41,6 +41,23 @@ verify_moves <- function() {
   print(totals)
   print(q("SELECT move_family, count(*) n, sum(made::int) makes, sum(points) points
     FROM shots WHERE move_family IS NOT NULL GROUP BY ALL ORDER BY 1"))
+  # Independent calculation from a separate NBA-derived summary, not a new identity bridge.
+  db <- Sys.getenv("WYB_MOVES_DB","data/processed/nba.duckdb")
+  warehouse <- DBI::dbConnect(duckdb::duckdb(shared_home=FALSE),dbdir=db,read_only=TRUE)
+  on.exit(DBI::dbDisconnect(warehouse,shutdown=TRUE),add=TRUE)
+  season <- DBI::dbGetQuery(warehouse,"SELECT count(*) players,
+    sum(CAST(field_goal_attempts AS DOUBLE)) fga FROM boxscorelab_player_season_totals
+    WHERE season='2024-25' AND validation_status='observed'")
+  stopifnot(season$players==569,season$fga==q("SELECT sum(fga) total FROM team_games")$total)
+  print(season)
+  print(DBI::dbGetQuery(warehouse,"SELECT status,count(*) team_games,sum(provider_value) fga
+    FROM boxscorelab_reconciliation WHERE season='2024-25' AND metric='fga' GROUP BY ALL ORDER BY 1"))
+  exposure <- DBI::dbGetQuery(warehouse,"SELECT count(*) n,count(pe.possession_id) linked
+    FROM research_shots s JOIN games g USING(game_id,season)
+    LEFT JOIN possession_events pe USING(game_id,event_id)
+    WHERE s.season='2024-25' AND competition='regular_season'")
+  stopifnot(exposure$n==totals$n,exposure$linked==173794)
+  print(exposure)
   message("Verified build hashes, cohort, identifiers, labels, player totals and rates.")
 }
 verify_moves()

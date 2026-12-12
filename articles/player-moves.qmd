@@ -1,0 +1,256 @@
+---
+title: "Which shots earn a place on a player card?"
+subtitle: "Stepbacks, floaters and putbacks • NBA regular season 2024–25"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-title: "Study guide"
+    theme: cosmo
+    fig-width: 8
+    fig-height: 4
+    fig-dpi: 145
+execute:
+  echo: false
+  message: false
+  error: false
+---
+
+<style>
+:root { --ink:#152f44; --teal:#02675c; }
+body {color:var(--ink); line-height:1.55}
+h1,h2,h3 {font-weight:700; letter-spacing:-.025em}
+h2 {border-bottom:2px solid #aad4cd; margin-top:2em}
+thead {background:#e9f4f2}
+table {font-size:.89rem; font-variant-numeric:tabular-nums}
+.statgrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:24px 0}
+.statgrid div {background:var(--ink);color:white;padding:16px;border-top:5px solid #60ceaf;border-radius:4px}
+.statgrid b {font-size:1.65rem;display:block}
+.profile {border:1px solid #ccdadf;border-left:5px solid var(--teal);border-radius:5px;padding:15px 18px;margin:18px 0;break-inside:avoid}
+.profile h3 {font-size:1.2rem;margin:0 0 .35em}
+.profile small {color:#335568}
+.profile strong {color:var(--teal)}
+</style>
+
+```{r}
+source("scripts/load.R")
+root <- Sys.getenv("WYB_MOVES","data/processed/moves-2024-25")
+manifest <- jsonlite::read_json(file.path(root,"manifest.json"))
+load_table <- function(n) {
+  f <- file.path(root,paste0(n,".parquet"))
+  stopifnot(file_sha256(f)==manifest$tables_sha256[[n]])
+  as.data.frame(arrow::read_parquet(f))
+}
+s <- load_table("shots")
+u <- load_table("player_moves")
+a <- load_table("all_certified")
+b <- load_table("team_games")
+p <- load_table("player_games")
+g <- load_table("games")
+l <- load_table("league")
+t <- load_table("teams")
+f <- load_table("families")
+cards <- load_table("arsenals")
+checks <- load_table("failed_checks")
+exclusions <- load_table("exclusions")
+stopifnot(manifest$version=="moves-v1",l$certified==210371,l$box_fga==219527,
+          identical(u[c("player_id","move_family")],a[c("player_id","move_family")]))
+pct <- function(x) sprintf("%.1f%%",100*x)
+num <- function(x) format(x,big.mark=",",scientific=FALSE,trim=TRUE)
+tab <- function(x,...) knitr::kable(x,row.names=FALSE,digits=3,...)
+options(knitr.kable.NA="—")
+nameset <- c("espn:3992"="James Harden","espn:3945274"="Luka Dončić",
+  "espn:4277905"="Trae Young","espn:3136195"="Karl-Anthony Towns",
+  "espn:3032976"="Rudy Gobert","espn:5105565"="Donovan Clingan",
+  "espn:4066648"="Rui Hachimura")
+sample_rows <- u[u$player_id %in% names(nameset),]
+sample_rows$name <- unname(nameset[sample_rows$player_id])
+sample_rows <- sample_rows[order(match(sample_rows$player_id,names(nameset)), -sample_rows$attempts),]
+luka <- subset(sample_rows,player_id=="espn:3945274" & move_family=="Stepback")
+stopifnot(luka$attempts==274,luka$makes==96,luka$points==270)
+```
+
+Luka Dončić made **35.0%** of his stepbacks. That sounds expensive until you count the threes. He scored **0.985 points per shot** against a reference of **0.973** for a similar mix of stepbacks. The clearest evidence concerns how often he chose this shot. His scoring advantage is uncertain.
+
+<div class="statgrid">
+<div><b>`r num(l$certified)`</b>certified attempts</div>
+<div><b>`r pct(l$coverage)`</b>box FGA covered</div>
+<div><b>`r num(l$identified)`</b>explicit moves</div>
+<div><b>`r sum(cards$earned)`</b>provisional awards</div>
+</div>
+
+## Question and design
+
+This retrospective observational study asks which moves recur often enough to characterize a player, and how the points per attempt (PPA) compare with other shooters attempting similar shots. The statistical target is **scoring per recorded field-goal attempt**, conditional on certification, player-game agreement and explicit family labels. The use target is the fraction of a player's recorded field-goal attempts in that family. The unit of analysis is the shot, with repeated observations clustered by game for scoring contrasts. Team stints follow the same player ID.
+
+An unattempted alternative play is unobserved. We cannot estimate whether replacing a stepback would have improved the possession. Free throws, turnovers, deterrence and passing value lie outside this target. Player examples were selected after examining coverage and style. All comparisons are exploratory.
+
+## Cohort and verification
+
+```{r}
+flow <- data.frame(Stage=c("Admitted team boxes","Certified attempts","Explicit family",
+                             "All aligned attempts","Aligned family attempts"),
+  Games=c(nrow(g),l$certified_games,length(unique(s$game_id[!is.na(s$move_family)])),
+          length(unique(s$game_id[s$aligned])),length(unique(s$game_id[s$aligned & !is.na(s$move_family)]))),
+  Attempts=num(c(l$box_fga,nrow(s),l$identified,sum(s$aligned),sum(u$attempts,na.rm=TRUE))))
+tab(flow)
+```
+
+The explicit regular-season competition field excludes the 167-attempt Cup final, which shares season type 2, plus play-in and playoff games. The admitted schedule contains 82 games for each of 30 teams. Exactly one row survives per certified game and event. PBP shooter, team and dataset keys must match. Outcomes and two- or three-point values must be available. Production certification is unchanged. This analysis does not require complete possession or five-player reconstruction.
+
+All 2,460 team boxes reconcile to player FGA sums. The linked NBA-native box archive covers **`r num(l$nba_checked)` team-games and `r num(l$nba_checked_fga)` FGA**, all agreeing. Twelve team-games covering `r num(l$box_fga-l$nba_checked_fga)` attempts lack that comparison. Of the registered comparisons, `r num(sum(b$independent,na.rm=TRUE))` are flagged independent, two share evidence. The 219,527 denominator is the complete admitted box sum. Six games lack external confirmation, so a fully independent official season total remains unverified.
+
+A separate season-level check in `scripts/verify_moves.R` sums 569 validated NBA Stats-derived player totals to the same 219,527 FGA. That source shares NBA lineage. Ten team-game rows failed source validation and were never used to patch individual games. Credit for the season check goes to [BoxScore Lab, boxscorelab.com](https://boxscorelab.com/downloads/), data through October 25, 2026, build 20261025T1216, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Within certified games all team FGA, FGM, 3PA and 3PM agree. **60 player-games in `r length(unique(p$game_id[p$covered & !p$aligned]))` games** disagree for `r length(unique(p$player_id[p$covered & !p$aligned]))` players. Thirty player boxes have one more attempt than the event feed and thirty have one fewer. We set aside all `r sum(!s$aligned)` attempts in those player-games for player comparisons, including `r sum(!s$aligned & !is.na(s$move_family))` family attempts. Reassigning individual shots would require evidence we lack.
+
+## Definitions and label audit
+
+Match code and exact shot label together. Stepbacks include step back jump and bank jump shots (132, 147). Floaters include floating, driving floating and driving floating bank jump shots (130, 144, 145). Putbacks include explicit putback layups and dunks (125, 138). Require agreement where same-feed text names a target family. Conflicting or text-only evidence stays outside. The classifier leaves tips and generic runners separate. Distance plays no role in the label.
+
+```{r}
+tab(data.frame(Family=f$move_family,Attempts=num(f$attempts),Makes=num(f$makes),
+  Games=f$games,Shooters=f$players,FG=pct(f$makes/f$attempts),PPA=f$points/f$attempts,
+  Text=pct(f$with_text/f$attempts)))
+tab(data.frame(Family=f$move_family,Linked=f$linked,Linkage=pct(f$linked/f$attempts),
+  Agreement=paste(num(f$agree),"/",num(f$linked)),Primary=num(f$aligned_n)))
+```
+
+“Text” is the share also named in the source description. A text-only search would lose **all explicit putbacks**. Across `r num(sum(s$linked_text_available))` outcome-checked links with reference descriptions, the second table measures same-family wording in linked NBA text. Another `r sum(is.na(s$move_family) & !is.na(s$linked_signal))` unassigned shots have target wording there. Link availability differs across families. Shared scoring systems and selective links prevent interpreting agreement as film-verified accuracy.
+
+Of **`r num(l$unassigned)`** unassigned certified shots, `r num(sum(s$evidence_status=="outside_scope"))` have a different structured type, `r num(l$tips)` are tips and `r l$unknown` have a default type. Outside scope is not a fourth move. An absent family label cannot prove an action never happened. The true family denominators in uncertified games are unknown.
+
+## Missing data and selection
+
+```{r}
+box <- b |> dplyr::group_by(covered) |>
+  dplyr::summarise(Games=dplyr::n_distinct(game_id),FGA=sum(fga),FG=pct(sum(fgm)/sum(fga)),
+                   Threes=pct(sum(fg3a)/sum(fga)),.groups="drop")
+box$covered <- ifelse(box$covered,"Certified","Excluded")
+tab(box,col.names=c("Games by status","Games","Box FGA","FG%","Three-point share"))
+```
+
+The 9,156-attempt gap reflects whole games. In `r length(unique(checks$game_id))` games, shooting gates failed on `r sum(checks$metric=="fga")` team FGA checks, `r sum(checks$metric=="fg3a")` three-point attempt checks and one make check, with overlap. Another game had unresolved shot evidence. The excluded candidate count (`r num(sum(exclusions$candidates))`) happens to equal the box gap, yet `r sum(exclusions$candidates[exclusions$reason=="contradictory_attempt_value"])` candidates have contradictory values. Season totals can hide offsetting errors.
+
+December lost `r sum(g$certified_games==0 & format(g$game_date,"%m")=="12")` of `r sum(format(g$game_date,"%m")=="12")` games. Atlanta has the lowest FGA coverage and Miami the highest. Differences in three-point share and the concentration of missing games by team and time could change rankings of players with different shot profiles. We make no assumption of random loss.
+
+```{r}
+#| fig-alt: "Team coverage ranges from 91.2 percent for Atlanta to 100 percent for Miami. Atlanta, Toronto and Indiana each lack seven games."
+#| fig-height: 5.7
+o <- order(t$coverage)
+par(mar=c(3.7,4.2,1,1),las=1,mgp=c(2, .5,0),bty="n")
+plot(100*t$coverage[o],seq_len(nrow(t)),xlim=c(90,100.4),type="n",yaxt="n",
+     xlab="Certified share of team box attempts (%)",ylab="")
+abline(v=seq(90,100,2),col="#e0e7ec")
+segments(90,seq_len(nrow(t)),100*t$coverage[o],seq_len(nrow(t)),col="#abd4d1",lwd=2)
+axis(2,at=seq_len(nrow(t)),labels=t$abbreviation[o],tick=FALSE,cex.axis=.72)
+points(100*t$coverage[o],seq_len(nrow(t)),pch=19,col="#00655b")
+abline(v=100*l$coverage,lty=2,col="#a34e1e")
+```
+
+The dashed line marks league coverage. Player exposure includes `r num(nrow(p))` observed appearances. DNP and `r sum(u$unresolved[u$move_family=="Stepback"])` unclear records stay outside the denominator. Of 580 box identities, 569 have observed participation. Each included game contributes the player's full observed attempts and minutes, including zero-shot appearances. A missing or nonpositive minute entry suppresses that player's per-36 rate across the corresponding cohort. This affects `r length(unique(p$player_id[p$aligned & (is.na(p$minutes) | p$minutes<=0)]))` players. Per-game rates remain conditional on known appearances.
+
+## Scoring comparisons and uncertainty
+
+For a player and family, raw FG% is makes divided by attempts and raw PPA is field-goal points divided by attempts. We report 95% Wilson intervals for FG% as a descriptive precision screen. These intervals treat shots as independent and can understate game-to-game dependence. Undefined rates stay missing.
+
+We calculate a reference for every shot from **other players** in the same family, value and distance band. Distance uses the validated centered court frame in feet and the attacking basket at $(\pm41.75,0)$. Right-closed bands end at 4, 10, 16, 23 and 27 feet with a final longer band. With missing distance or fewer than 100 peer shots, fall back to family and value. Fewer than 100 there means no estimate. `r sum(u$fallback_n,na.rm=TRUE)` primary attempts required fallback and `r sum(u$unsupported_n,na.rm=TRUE)` had no reference.
+
+For cell $c$, let $v_c$ be point value, $p_{-i,c}$ the peer make rate excluding shooter $i$, $y_c$ makes and $n_c$ attempts for that shooter. Weight the reference by the player's actual shot mix. With $N=\sum_c n_c$,
+
+$$
+R_i=\sum_c \frac{n_c}{N} v_c p_{-i,c}, \qquad
+\widetilde P_i=\sum_c \frac{n_c}{N}v_c\frac{y_c+20p_{-i,c}}{n_c+20}.
+$$
+
+The second quantity is a partial-pooling estimate using a beta-binomial working model with fixed prior weight 20 per occupied cell. The weight is provisional. A five-shot cell receives 80% peer weight and an 80-shot cell receives 20%. We report the observed contrast $D_i=\mathrm{PPA}_i-R_i$ separately from the decision score $\widetilde P_i-R_i$. Distance is a coarse proxy and can be measured imprecisely. This is shot-mix standardization, with no claim to full adjustment for defensive pressure, shot clock, teammates or selection into taking the shot.
+
+For games $g$ with attempts, let $e_g$ equal actual minus reference points and $n_g$ the number of attempts. Conditional on fixed reference rates, use the cluster standard error
+
+$$
+\mathrm{SE}(D_i)=\frac{1}{N}\sqrt{\frac{G}{G-1}\sum_g(e_g-n_gD_i)^2}.
+$$
+
+Use a two-sided 95% $t_{G-1}$ interval for at least ten active games. This allows dependence within a game but assumes independent games, ignores peer-estimation error and does not account for missing games or selection of examples. These are pointwise intervals. We make no simultaneous significance claims across player-family comparisons.
+
+```{r}
+#| fig-alt: "Observed points per attempt minus the matched peer reference. Intervals cross zero for both featured stepback shooters and are especially wide for putbacks."
+#| fig-height: 3.7
+featured <- subset(sample_rows,tier!="Withheld")
+y <- rev(seq_len(nrow(featured)))
+par(mar=c(4,14,1,1),las=1,bty="n",mgp=c(2,.5,0))
+plot(featured$delta,y,xlim=range(featured$delta_low,featured$delta_high)+c(-.03,.03),yaxt="n",
+     ylab="",xlab="Observed PPA minus matched reference (95% interval)",type="n")
+abline(h=y,col="#edf0f2")
+abline(v=0,lty=2,col="#a34e1e")
+axis(2,y,paste(featured$name,featured$move_family,sep=" / "),tick=FALSE,cex.axis=.76)
+segments(featured$delta_low,y,featured$delta_high,y,col="#00655b",lwd=2)
+points(featured$delta,y,pch=19,col="#15374a",cex=1.2)
+```
+
+## The stepback test
+
+Dončić went 18 for 50 on twos and 78 for 224 on threes. The 270 points from 274 attempts include 234 from threes. His 95% Wilson range for FG% is **`r pct(luka$fg_low)` to `r pct(luka$fg_high)`**. His raw scoring contrast was +0.013 PPA, with a game-cluster interval from **`r sprintf("%.3f",luka$delta_low)` to `r sprintf("%.3f",luka$delta_high)`**. The data allow both a meaningful deficit and an advantage. They do not establish equivalence.
+
+He used the shot in all 49 aligned appearances. His 27.2% stepback share ranked second among 280 eligible players. The other 16 box attempts are unobserved for this estimate. Even assigning none or all to stepbacks places his season share between `r pct(luka$usage_floor)` and `r pct(luka$usage_ceiling)`. The frequency finding is much stronger than the claim that he finished better than peers.
+
+## Prototype scouting cards
+
+These seven high-coverage examples span volume shooting, touch, rebounding finishes and a player whose attempts mostly fall outside these families. Each row shows field goals, use per included appearance, scoring, peer PPA and the tier or withholding reason. The 2024–25 edition combines trades. No effect, physical attribute, energy cost or damage value is assigned.
+
+```{r}
+#| results: asis
+for (id in names(nameset)) {
+  d <- sample_rows[sample_rows$player_id==id,]
+  cat(sprintf('<section class="profile"><h3>%s</h3><small>%d games · %s box FGA covered · %s</small>',
+      nameset[[id]],d$games[1],pct(d$fga_coverage[1]),cards$card[cards$player_id==id]))
+  for (j in seq_len(nrow(d))) {
+    z <- d[j,]
+    label <- if (z$tier=="Withheld") paste("Withheld ·",z$decision) else z$tier
+    score <- if (z$attempts) sprintf("%.3f PPA vs %.3f peer",z$ppa,z$peer_ppa) else "No rate"
+    cat(sprintf('<div><strong>%s</strong> · %s<br>%d/%d FG · %.2f per game · %s</div>',
+                z$move_family,label,z$makes,z$attempts,z$per_game,score))
+  }
+  cat("</section>\n\n")
+}
+```
+
+## Decision rules and sensitivity
+
+Require 30 matched games, 250 matched attempts across all shots and 90% coverage of both known games and box attempts. Rank use within each family using ascending average ranks minus one half, divided by pool size. Include eligible zero users. For each move require no single game above 25% of attempts. Split included games chronologically into two halves. Apply the first passing tier, requiring every threshold.
+
+| Tier | Attempts | Active games | Each half | Use percentile | Max FG width | Min pooled surplus |
+|---|---:|---:|---:|---:|---:|---:|
+| Signature | 100 | 35 | 15 | 95 | .20 | +.030 |
+| Core | 65 | 25 | 10 | 80 | .24 | .000 |
+| Utility | 40 | 18 | 6 | 65 | .30 | −.025 |
+| Minor Utility | 25 | 12 | 4 | 50 | .37 | −.050 |
+
+```{r}
+tier_levels <- c("Signature","Core","Utility","Minor Utility","Withheld")
+tiers <- as.data.frame.matrix(table(u$move_family,factor(u$tier,levels=tier_levels)))
+tab(cbind(Family=rownames(tiers),tiers))
+```
+
+There are `r sum(cards$card=="Move candidate")` players with at least one candidate, `r sum(cards$card=="Normal")` with adequate exposure but no supported move and `r sum(cards$card=="Unassessed")` outside the ranking pool. These design rules favor common actions. Even the highest primary putback count (`r max(u$attempts[u$move_family=="Putback"],na.rm=TRUE)`) falls below Signature volume. Recurrence measures spread, not shooting consistency. Tiers describe this edition only.
+
+- **Attribution.** Reintroducing all certified shots changes `r sum(u$tier!=a$tier)` tier decisions. Dončić's reference becomes `r sprintf("%.3f",a$peer_ppa[a$player_id=="espn:3945274" & a$move_family=="Stepback"])` PPA and his tier stays Core.
+- **Pooling.** Removing shrinkage changes `r sum(u$tier!=u$unpooled_tier,na.rm=TRUE)` decisions among 1,707 observed player-family pairs. `r sum(u$tier!="Withheld" & u$unpooled_tier=="Withheld",na.rm=TRUE)` awards disappear. Clingan loses Minor Utility and Gobert drops one tier. Borderline awards need replication.
+- **Definition.** Combining every tip with explicit putbacks would increase the count from `r num(l$identified-sum(f$attempts[f$move_family!="Putback"]))` to `r num(l$tips+f$attempts[f$move_family=="Putback"])`. That broader construct is excluded. Among certified floaters, the `r sum(s$move_family=="Floater" & s$points_attempted==3,na.rm=TRUE)` three-point attempts are unusual. Restriction to twos yields `r sprintf("%.3f",mean(subset(s,move_family=="Floater" & points_attempted==2)$points))` PPA versus `r sprintf("%.3f",mean(subset(s,move_family=="Floater")$points))` including threes.
+- **Missing attempts.** For each eligible player, bound usage by treating every excluded box FGA as either outside or inside that family. Compare the player's upper share with rivals' lower shares and vice versa, placing ties favorably then unfavorably. Hold membership fixed. The median difference between worst and best possible stepback rank is `r with(subset(u,rankable & move_family=="Stepback"),median(worst_rank-best_rank))` places. These extreme bounds are not forecasts. They ignore misclassification within accepted shots.
+
+```{r}
+tab(data.frame(Player=featured$name,Family=featured$move_family,Use=pct(featured$usage),
+  Percentile=round(100*featured$usage_pct,1),Best=featured$best_rank,Worst=featured$worst_rank,
+  Pooled=round(featured$pooled_delta,3)))
+```
+
+The rank range for Karl-Anthony Towns shows why precise ordering of lower-frequency moves deserves caution. Harden and Dončić retain their first and second stepback usage ranks across these scenarios. This evidence supports distinctive repertoires while leaving questions of tactical value open.
+
+## Reproduction and limits
+
+The highest-value extension is event-linked pre-shot possession context for **both makes and misses**, including clock, catch, dribbles and preceding actions. Verify link quality and record missingness by team and game before testing whether context improves held-out scoring predictions. Video-coded samples would help validate labels and distinguish rebound finishes. Future work should freeze thresholds before testing another season.
+
+Run `Rscript scripts/build_moves.R`, `Rscript scripts/verify_moves.R` and `quarto render articles/player-moves.qmd` from the expanded repository. The report verifies the hashes of the tables it reads. The study uses `r manifest$version` on the `r manifest$source_mtime_utc` warehouse snapshot. Full code and the classification dictionary are in the [project branch](https://github.com/just-the-stats-man/whats-your-bias-nba/tree/codex/evidence-based-moves/docs/moves).
+
+Adapted from [hoopR.nba authors, SportsDataverse](https://github.com/sportsdataverse/hoopR-nba-data) via ESPN, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and [Eoin Moore's NBA-derived archive](https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores), publisher CC0 declaration. Filtering, linkage, classification and estimates are project work. No endorsement implied.
