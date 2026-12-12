@@ -1,0 +1,33 @@
+# What counts as a move in 2024–25?
+
+## What survived from NBA Deckbuilding
+
+Source review of [the old repository at 9d49181](https://github.com/just-the-stats-man/nba-deckbuilding/tree/9d49181). These were working prototype rules in code. Their presence does not establish predictive performance. No old pipeline was rerun or changed.
+
+* **11 and 12** used subtype before text, then generic shot rules. They grouped variants into Rim Pressure (including distinct tip and putback variants), Touch / In-Between (floater, hook), Pull-Up / Jumper (including stepback), Off-Ball and Spot-Up / Set Shot. They summarized arsenals, primary and signature attacks. “Possessions” in 11 meant FGA. Frequency was share of recorded attack attempts, efficiency was makes per attempt and expected damage was field-goal points per attempt. A runner could count as a floater. This study narrows that definition.
+* **16b and 16c** combined expected frequency × activation × success × adjusted damage. Foul, difficulty and shot-making terms modified damage. Multiplying a make probability by points per *attempt* risks counting misses twice. The evidence score was 100 × (1 − exp(−attempts/45)) × min(√(games/20), 1), with D/C/B/A cutoffs 20/40/60/80. Available moves needed C or better and positive contribution above the observed move baseline. Contribution rank 1 suggested Signature, 2–4 Core, otherwise Utility.
+* **23, 24 and 24c** audited workload, averaged available movement, creation, contact and explosive burden proxies on a 0–100 cost scale and explored variants. The individual move cost differs from the player's proposed energy capacity or recovery budget. Neither has been calibrated against exertion or playtests.
+* **26–26c, 28 and 29** prototyped passive effects such as second-chance pressure, screening and passing support, disruption, turnover pressure and possession termination. Assembly admitted available positive body-adjusted effect surplus, even defaulting missing availability to true. It displayed moves separately and set Normal when both eligible counts were zero. An Effect Card with passive rules and triggers remains a design idea. No passive is awarded here, including for a frequent putback scorer.
+* **27–28 and 32** used height, reach and wingspan for Guard/Wing/Big, and mainly mass for size and within-class weight for Power/Finesse. Missing inputs could default to Finesse. Assembly preferred 32 over 16c when available. It retained earlier tiers and allowed upgrades with C+, positive contribution and positive body-adjusted surplus. Below 20 ATK could yield Minor Utility. Signature upgrades needed A/B, ATK ≥70, top upgrade rank, surplus ≥0.50 and high contribution. Core needed ATK ≥35 and meaningful contribution. Other qualifying upgrades could be Utility. None of these body or ATK thresholds is validated for the new cohort.
+
+The current [card contract](../product/player_cards.md) and [attribute plan](../product/attribute_methodology.md) separate descriptive evidence, model estimates and gameplay. The new study keeps the four tier names and the Normal safeguard. It does not import old player scores, assume physical profiles, equate frequency with stamina, or fill unmeasured abilities. Starter, extender, defense, fatigue and lineup interactions remain hypotheses.
+
+## Observation contract v1
+
+Use completed games with season `2024-25` and competition `regular_season`. Type 2 alone also selects the Cup final. The schedule must agree with the 1,230 game IDs. Use [research_shots](../phase4/research_datasets.md) only, keyed by game and event. Verify count, makes and game count against certification, unique keys, PBP actor, team, dataset and all four shooting counts per covered team-game. Retain the entire certified record including reference pointers, raw row, coordinate, value and identity evidence. Add PBP description, code, label, points scored, reconstruction statuses and method version. Shot certification is separate from possession and lineup reconciliation.
+
+| Family | Required exact PBP code and label pairs | Supplementary description tokens |
+|---|---|---|
+| Stepback | 132 Step Back Jump Shot, 147 Step Back Bank Jump Shot | stepback, step-back, step back |
+| Floater | 130 Floating Jump Shot, 144 Driving Floating Jump Shot, 145 Driving Floating Bank Jump Shot | floater, floating |
+| Putback | 125 Layup Shot Putback, 138 Putback Dunk Shot | putback, put-back, put back |
+
+Match text case-insensitively at word boundaries. A mismatched target code or label, multiple text families or a different text family on a target shot withhold assignment. Exact pairs receive `structured_and_text` for same-family wording or `structured_only` in its absence. Both count. Wording is from the same feed and supplies no independent vote. Then flag tips (94/150 or Tip Shot/Tip Dunk Shot), text-only signals, runner-only descriptions, missing codes/labels and default 91, in that order. All other rows are outside scope. All withheld or outside rows have null family. Do not infer moves from proximity, generic pull-ups, drives, rebounds, aggregate Tracking or shot outcomes. A floating three retains its label and value. Check its influence separately.
+
+Where the existing outcome-checked reference matches snapshot, row, game, event and shooter, apply the same tokens to its description as a concordance check only. Neither absent reference text nor disagreement rewrites the primary label. This is agreement on a selected subset with possible shared upstream scoring, not film validation, precision or recall.
+
+Preserve every certified attempt. Flag each participating player-game on FGA, FGM, 3PA and 3PM agreement. Uncovered games have null certified counts. Zero attempts are recorded only within covered participation. No reallocation between players. Use team boxes as the full admitted denominator, check linked NBA-native observed boxes and registered reconciliation benchmarks where available, and expose unavailable references. These checks can share lineage.
+
+## Source credit
+
+Adapted from [hoopR.nba authors' SportsDataverse archive](https://github.com/sportsdataverse/hoopR-nba-data), ESPN upstream, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and NBA-derived historical references from [Eoin Moore](https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores), publisher CC0 declaration. Changes include certification filtering, linkage, new labels and statistical summaries. See the [warehouse source catalog](../data_source_catalog.md). No endorsement implied. Keep event text, reference rows, player-game records and the entire private build out of Git.
