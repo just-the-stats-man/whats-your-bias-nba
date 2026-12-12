@@ -138,6 +138,9 @@ build_move_cohort <- function(x) {
   stopifnot(!anyNA(appearances$aligned), sum(appearances$fga)==sum(teams$fga))
   s <- dplyr::left_join(s,appearances[c(player_keys,"aligned")],by=player_keys)
   list(shots=s, team_games=teams, player_games=appearances,
-       participation=dplyr::count(p,player_id,participation_status),
+       participation=p |> dplyr::group_by(player_id,name) |>
+         dplyr::summarise(played=sum(participation_status=="observed_participation"),
+           dnp=sum(participation_status=="recorded_DNP"),
+           unresolved=dplyr::n()-played-dnp,.groups="drop"),
        failed_checks=x$checks, exclusions=x$exclusions)
 }
